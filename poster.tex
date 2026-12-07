@@ -60,7 +60,7 @@
 % ==================== GRILLE AERE EN 3 COLONNES (SANS CADRES LOURDS) ====================
 \noindent
 % -------------------- COLONNE 1 : INTRODUCTION + DONNEES --------------------
-\begin{minipage}[t][685mm][s]{0.308\textwidth}
+\begin{minipage}[t][670mm][s]{0.308\textwidth}
   \secTitle{1. Introduction}
   L'avantage du terrain est l'un des faits stylisés les plus robustes de l'économie du sport : dans le football européen, les équipes recevantes remportent historiquement \textbf{\HWPre\,\%} des rencontres. Deux grands mécanismes s'opposent pour l'expliquer :
   \begin{itemize}
@@ -121,23 +121,23 @@
 {\color{rulegray}\vrule width 1pt}
 \hfill
 % -------------------- COLONNE 2 : ANALYSE EXPLORATOIRE (3 GRANDES FIGURES) --------------------
-\begin{minipage}[t][685mm][s]{0.336\textwidth}
+\begin{minipage}[t][670mm][s]{0.336\textwidth}
   \secTitle{3. Analyse Exploratoire}
 
   \begin{center}
-    \includegraphics[width=0.98\linewidth]{figures/01_home_win_rate_by_league.pdf}\\[1.5mm]
+    \includegraphics[width=0.85\linewidth]{figures/01_home_win_rate_by_league.pdf}\\[1.5mm]
     {\normalsize\color{muted}\textbf{Figure 1.} Taux de victoire à domicile par championnat : recul unanime à huis clos ($\HWPre\,\% \to \HWClos\,\%$) puis rebond ($\HWPost\,\%$).}
   \end{center}
 
   \vfill
   \begin{center}
-    \includegraphics[width=0.98\linewidth]{figures/02_goal_diff_distribution.pdf}\\[1.5mm]
+    \includegraphics[width=0.85\linewidth]{figures/02_goal_diff_distribution.pdf}\\[1.5mm]
     {\normalsize\color{muted}\textbf{Figure 2.} Distribution de l'écart de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) : la marge locale est divisée par deux sans public ($\GDPre \to \GDClos$).}
   \end{center}
 
   \vfill
   \begin{center}
-    \includegraphics[width=0.98\linewidth]{figures/03_shots_on_target_diff.pdf}\\[1.5mm]
+    \includegraphics[width=0.85\linewidth]{figures/03_shots_on_target_diff.pdf}\\[1.5mm]
     {\normalsize\color{muted}\textbf{Figure 3.} Écart de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$, IC 95\,\%) : l'intensité offensive à domicile fléchit à huis clos.}
   \end{center}
 \end{minipage}
@@ -145,7 +145,7 @@
 {\color{rulegray}\vrule width 1pt}
 \hfill
 % -------------------- COLONNE 3 : INFERENCE STATISTIQUE + CONCLUSION --------------------
-\begin{minipage}[t][685mm][s]{0.308\textwidth}
+\begin{minipage}[t][670mm][s]{0.308\textwidth}
   \secTitle{4. Inférence Statistique}
   Les tests globaux confirment une rupture nette entre régimes ($\chi^2 = 22,83$, $p = 1,1 \times 10^{-5}$ ; ANOVA sur $\Delta G$ : $F(2, 18006) = 11,26$, $p < 10^{-5}$). Pour chaque match $i$, on estime un modèle Logit sur la victoire à domicile ($Y_i = 1$) :
   \[
