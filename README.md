@@ -10,9 +10,9 @@ Ce projet étudie l'évolution de l'avantage à domicile dans les 5 grands champ
 - **Filière :** 1ère année Élèves-Ingénieurs en Statistique & Analyse de l'Information (ESSAI)
 - **Dépôt GitHub :** [oussamamissaoui-alt/Home-Advantage-Study](https://github.com/oussamamissaoui-alt/Home-Advantage-Study)
 
-### Résultats Clés (18 011 matchs analysés)
+### Résultats Clés (18 009 matchs analysés)
 - **Taux de victoire à domicile :**
-  - Pré-COVID (2015-2019) : **45,8 %**
+  - Pré-COVID (2015-2019) : **45,6 %**
   - Huis clos (2020-2021) : **40,3 %** (baisse significative de 5,5 points)
   - Post-COVID (2021-2025) : **46,4 %** (retour progressif au niveau initial)
 - **Tests Statistiques :**
@@ -35,7 +35,7 @@ Home-Advantage-Study/
 │   └── run_all.R                   # Script maître exécutant toute la chaîne
 ├── data/                           # Données du projet
 │   ├── raw/                        # Fichiers CSV bruts (football-data.co.uk)
-│   └── clean/                      # Données propres (.rds et .csv, 18 011 lignes)
+│   └── clean/                      # Données propres (.rds et .csv, 18 009 lignes)
 └── figures/                        # Graphiques PDF et PNG haute résolution (01 à 04)
 ```
 
@@ -62,8 +62,8 @@ This project investigates the evolution of home advantage across Europe's top 5 
 - **Program:** 1st Year Engineering Student in Statistics & Information Analysis (ESSAI)
 - **GitHub Repository:** [oussamamissaoui-alt/Home-Advantage-Study](https://github.com/oussamamissaoui-alt/Home-Advantage-Study)
 
-### Key Findings (18,011 matches analyzed)
-- **Home win rate:** Pre-COVID: **45.8%** | Lockdown (Huis clos): **40.3%** | Post-COVID: **46.4%**
+### Key Findings (18,009 matches analyzed)
+- **Home win rate:** Pre-COVID: **45.6%** | Lockdown (Huis clos): **40.3%** | Post-COVID: **46.4%**
 - **Statistical Tests:** Chi-squared ($\chi^2 = 22.83, p = 1.1 \times 10^{-5}$), ANOVA ($F = 11.26, p < 10^{-5}$).
 - **Logistic Regression:** Shots on target difference (`sot_diff`) is the strongest predictor ($\text{OR} = 1.39, p < 10^{-16}$). Lockdown significantly reduced home win odds ($\text{OR} = 0.86, p = 0.005$).
 
