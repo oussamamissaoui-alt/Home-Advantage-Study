@@ -7,9 +7,9 @@ df_clean$P_STD <- as.character(df_clean[[p_col]])
 df_inf <- df_clean[!is.na(df_clean$FTR) & !is.na(df_clean$P_STD), ]
 n_total <- format(nrow(df_inf), big.mark = "\\,")
 
-pre  <- df_inf[grepl("1|pr[eé]", df_inf$P_STD, ignore.case = TRUE), ]
-clos <- df_inf[grepl("2|huis|closed", df_inf$P_STD, ignore.case = TRUE), ]
-post <- df_inf[grepl("3|post", df_inf$P_STD, ignore.case = TRUE), ]
+pre  <- df_inf[grepl("^1", df_inf$P_STD, ignore.case = TRUE), ]
+clos <- df_inf[grepl("^2", df_inf$P_STD, ignore.case = TRUE), ]
+post <- df_inf[grepl("^3", df_inf$P_STD, ignore.case = TRUE), ]
 
 fmt_pct <- function(x) gsub("\\.", ",", sprintf("%.1f", mean(x, na.rm = TRUE) * 100))
 fmt_num <- function(x) gsub("\\.", ",", sprintf("%+.2f", mean(x, na.rm = TRUE)))
