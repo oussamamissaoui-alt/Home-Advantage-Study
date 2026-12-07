@@ -1,77 +1,59 @@
-# Étude de l'Avantage à Domicile dans le Football Européen (2015-2025) / Study of Home Advantage in European Football
+# De 45,6 % ` 40,3 % : L'Avantage du Terrain Résiste-t-il au Huis Clos ?
 
-## Français
-
-### Description du Projet
-Ce projet étudie l'évolution de l'avantage à domicile dans les 5 grands championnats de football européens (**Premier League**, **Ligue 1**, **Bundesliga**, **Serie A**, **La Liga**) sur une période de 10 saisons (de 2015-2016 à 2024-2025). L'objectif principal est de mesurer l'impact des huis clos imposés pendant la pandémie de COVID-19 et d'analyser l'influence du public sur les résultats, les tirs cadrés, les fautes et les cartons.
-
-### Auteur & Institution
-- **Auteur :** Oussama Missaoui
-- **Filière :** 1ère année Élèves-Ingénieurs en Statistique & Analyse de l'Information (ESSAI)
-- **Dépôt GitHub :** [oussamamissaoui-alt/Home-Advantage-Study](https://github.com/oussamamissaoui-alt/Home-Advantage-Study)
-
-### Résultats Clés (18 009 matchs analysés)
-- **Taux de victoire à domicile :**
-  - Pré-COVID (2015-2019) : **45,6 %**
-  - Huis clos (2020-2021) : **40,3 %** (baisse significative de 5,5 points)
-  - Post-COVID (2021-2025) : **46,4 %** (retour progressif au niveau initial)
-- **Tests Statistiques :**
-  - Test du Chi-deux : $\chi^2 = 22.83$, $p = 1.1 \times 10^{-5}$ (différence hautement significative selon la période).
-  - ANOVA sur la différence de buts : $F(2, 18008) = 11.26$, $p < 10^{-5}$.
-  - Régression logistique (Odds Ratios) : L'avantage en tirs cadrés (`sot_diff`) est le prédicteur le plus fort ($\text{OR} = 1.39$, $p < 2 \times 10^{-16}$). Le huis clos réduit significativement les odds de victoire à domicile ($\text{OR} = 0.86$, $p = 0.005$).
-
-### Structure du Projet
-```text
-Home-Advantage-Study/
-├── .gitignore                      # Fichiers et dossiers ignorés par Git
-├── Home-Advantage-Study.Rproj      # Fichier projet RStudio / VS Code
-├── README.md                       # Documentation du projet
-├── poster.tex                      # Code source LaTeX du poster A0 (3 colonnes)
-├── poster.pdf                      # Poster scientifique A0 généré
-├── R/                              # Scripts R
-│   ├── 01_download_clean.R         # Téléchargement et nettoyage des données
-│   ├── 02_eda_plots.R              # Analyse exploratoire et 4 graphiques ggplot2
-│   ├── 03_statistical_inference.R  # Modélisation et inférence statistique (Chi2, ANOVA, Logit)
-│   └── run_all.R                   # Script maître exécutant toute la chaîne
-├── data/                           # Données du projet
-│   ├── raw/                        # Fichiers CSV bruts (football-data.co.uk)
-│   └── clean/                      # Données propres (.rds et .csv, 18 009 lignes)
-└── figures/                        # Graphiques PDF et PNG haute résolution (01 à 04)
-```
-
-### Instructions d'Exécution
-Pour exécuter l'ensemble du pipeline en une seule commande depuis R ou votre terminal :
-```r
-export R_LIBS_USER="$HOME/.local/lib/R/library"
-Rscript -e ".libPaths('$HOME/.local/lib/R/library'); source('R/run_all.R', encoding='UTF-8')"
-```
-
-### Utilisation de l'IA (Disclosure)
-- **Niveau d'utilisation :** Partielle -- 40 %
-- **Outils :** Claude Code (Anthropic Opus 5.5). L'IA a assisté la structuration du projet, l'automatisation du téléchargement des données, le nettoyage `tidyverse`, la génération des graphiques `ggplot2` et l'écriture des modèles statistiques.
+**Analyse économétrique et statistique des 5 grands championnats européens (2015–2025)**  
+**Auteur :** Oussama Missaoui — 1ère année Élèves-Ingénieurs en Statistique & Analyse de l'Information (ESSAI), Université de Carthage  
+**Contact :** `oussama.missaoui@essai.ucar.tn`
 
 ---
 
-## English
+## 1. Résumé du projet
 
-### Project Overview
-This project investigates the evolution of home advantage across Europe's top 5 football leagues (**Premier League**, **Ligue 1**, **Bundesliga**, **Serie A**, **La Liga**) over 10 seasons (2015-2016 to 2024-2025). The goal is to measure the impact of closed-door matches during the COVID-19 pandemic and evaluate crowd influence.
+Ce projet exploite l'exqérience naturelle des matchs joués à **huis clos** durant la pandémie de COVID-19 (mars 2020 – mai 2021) pour isoler la contribution réelle des spectateurs à l'avantage du terrain dans le football européen (*Premier League*, *Ligue 1*, *Bundesliga*, *Serie A*, *La Liga*) sur **10 saisons** ($N = 18\,009$ matchs complets, $0\,%$ de valeurs manquantes).
 
-### Author & Repository
-- **Author:** Oussama Missaoui
-- **Program:** 1st Year Engineering Student in Statistics & Information Analysis (ESSAI)
-- **GitHub Repository:** [oussamamissaoui-alt/Home-Advantage-Study](https://github.com/oussamamissaoui-alt/Home-Advantage-Study)
+### Principaux résultats empiriques
+* **Recul marqué sans public :** Le taux de victoire à domicile chute de **45,6 %** (Pré-COVID) à **40,3 %** (Huis clos), avant de rebondir à **46,4 %** dès la réouverture des stades (Post-COVID). Les matchs nuls restent stables (~25 %), transférant intégralement l'écart vers les victoires à l'extérieur (**29,6 % → 34,6 %**).
+* **Tests d'hypothèses globaux :** Rupture statistiquement hautement significative entre régimes ($\chi^2 = 22,83, \text{ddl} = 4, p = 1,1 \times 10^{-5}$ ; ANOVA sur la diff©rence de buts : $F(2, 18006) = 11,26, p < 10^{-5}$).
+* **Double mécanisme causal :** È huis clos, l'écart moyen de buts en faveur des locaux est divisé par deux ($+0,34 \to +0,17$), tout comme le surplus moyen de cartons jaunes infligés aux visiteurs ($+0,38 \to +0,19$).
+* **Modèle Logit binomial :** È intensité offensive ($\Delta\text{SOT}$) et discipline ($\Delta Y, \Delta F$) égales, jouer à huis clos réduit les chances de victoire à domicile de **14 %** ($\text{OR} = 0,86$, $\text{IC} 95\,% : [0,78\;;0,94], p < 0,01$). La présence de la foule explique ainsi environ **la moitié** de l'avantage du terrain.
 
-### Key Findings (18,009 matches analyzed)
-- **Home win rate:** Pre-COVID: **45.6%** | Lockdown (Huis clos): **40.3%** | Post-COVID: **46.4%**
-- **Statistical Tests:** Chi-squared ($\chi^2 = 22.83, p = 1.1 \times 10^{-5}$), ANOVA ($F = 11.26, p < 10^{-5}$).
-- **Logistic Regression:** Shots on target difference (`sot_diff`) is the strongest predictor ($\text{OR} = 1.39, p < 10^{-16}$). Lockdown significantly reduced home win odds ($\text{OR} = 0.86, p = 0.005$).
+---
 
-### How to Run
-```bash
-export R_LIBS_USER="$HOME/.local/lib/R/library"
-Rscript -e ".libPaths('$HOME/.local/lib/R/library'); source('R/run_all.R', encoding='UTF-8')"
+## 2. Architecture du dépôt
+
+```text
+Home-Advantage-Study/
+├── R/
+    ├── 01_download_clean.R         # Collecte des 50 CSV (football-data.co.uk) & nettoyage
+    ├── 02_eda_visuals.R            # Génération des 4 graphiques vectoriels (ggplot2)
+    ├── 03_statistical_models.R     # Tests Chi-2, ANOVA et légression Logit binomiale
+    ├── 04_export_latex_macros.R    # Export dynamique des métriques vers LaTeX
+    └── run_all.R                   # Script maître exécutant l'intégralité du pipeline
+✜── figures/                        # Graphiques vectoriels haute définition (PDF)
+✜── metrics.tex                     # Macros LaTeX générées automatiquement par R
+├── poster.tex                      # Code source LaTeX du poster académique (A0 Paysage)
+├── poster.pdf                      # Poster final prêt pour l'impression grand format (1 page A0)
+✔── README.md                      # Documentation du projet
 ```
 
-### AI Disclosure
-- **Level:** Partial -- 40% (assisted by Claude Code Opus 5.5 for project scaffolding, data pipeline, ggplot2 visualizations, and statistical modeling).
+---
+
+## 3. Reproductibilité
+
+1. **Exécuter le pipeline statistique complet en R :**
+   ```bash
+   Rscript R/run_all.R
+   ```
+
+2. **Compiler le poster académique A0 Paysage :**
+   ```bash
+   pdflatex poster.tex && pdflatex poster.tex
+   ```
+
+---
+
+## 4. Transparence & Références
+
+* **Utilisation de l'IA :** Partielle — 40 % (assistance à la structuration du pipeline R et à la mise en page LaTeX).
+* **Références clés :**
+  * Pollard, R. (2008). *Home advantage in football: A current review of an unsolved puzzle*. Open Sports Sciences Journal, 1, 12–14.
+  * Bryson, A., Dolton, P., Reade, J. J., Schreyer, D., & Singleton, C. (2021). *Causal effects of an absent crowd on performances and refereeing decisions during Covid-19*. Economics Letters, 198, 109664.
