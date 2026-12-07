@@ -1,4 +1,4 @@
-# De 45,6 % ` 40,3 % : L'Avantage du Terrain Résiste-t-il au Huis Clos ?
+# De 45,6 % à 40,3 % : L'Avantage du Terrain Résiste-t-il au Huis Clos ?
 
 **Analyse économétrique et statistique des 5 grands championnats européens (2015–2025)**  
 **Auteur :** Oussama Missaoui — 1ère année Élèves-Ingénieurs en Statistique & Analyse de l'Information (ESSAI), Université de Carthage  
