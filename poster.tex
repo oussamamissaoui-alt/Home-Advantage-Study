@@ -2,11 +2,10 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[paperwidth=1189mm,paperheight=841mm,margin=13mm]{geometry}
+\usepackage[paperwidth=1189mm,paperheight=841mm,margin=12mm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{qrcode}
@@ -15,229 +14,178 @@
 \renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 
-% Chargement des chiffres synchronisés directement depuis R
 \input{metrics.tex}
 
-\definecolor{primary}{HTML}{1B365D}
-\definecolor{secondary}{HTML}{008080}
-\definecolor{accent}{HTML}{C0392B}
-\definecolor{softbg}{HTML}{F2F5F9}
-\definecolor{tealbg}{HTML}{E6F3F3}
-\definecolor{goldbg}{HTML}{FEF8EC}
+\definecolor{navy}{HTML}{162B4D}
+\definecolor{teal}{HTML}{007A78}
+\definecolor{crimson}{HTML}{B83227}
+\definecolor{slatebg}{HTML}{F1F5F9}
+\definecolor{tealbg}{HTML}{E6F4F3}
+\definecolor{amberbg}{HTML}{FEF7E8}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  urlcolor=secondary
-}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal}
 
 \tcbset{
-  posterbox/.style={
-    colback=white,
-    colframe=primary,
-    coltitle=white,
-    fonttitle=\bfseries\LARGE,
-    boxrule=2.4pt,
-    arc=3.5mm,
-    toptitle=3.5mm,
-    bottomtitle=3.5mm,
-    left=5.5mm,
-    right=5.5mm,
-    top=4.5mm,
-    bottom=4.5mm,
-    before skip=0mm,
-    after skip=5.5mm
-  },
-  callout/.style={
-    colback=tealbg,
-    colframe=secondary,
-    boxrule=1.3pt,
-    arc=2.5mm,
-    left=4mm,
-    right=4mm,
-    top=3mm,
-    bottom=3mm
-  },
-  kpibox/.style={
-    colback=softbg,
-    colframe=primary,
-    boxrule=1.2pt,
-    arc=2.5mm,
-    left=3mm,
-    right=3mm,
-    top=2.5mm,
-    bottom=2.5mm,
-    halign=center
-  }
+  cardnavy/.style={colback=white,colframe=navy,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
+  cardteal/.style={colback=white,colframe=teal,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
+  cardred/.style={colback=white,colframe=crimson,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
+  kpi/.style={colback=slatebg,colframe=navy,boxrule=1.5pt,arc=3mm,left=4mm,right=4mm,top=3mm,bottom=3mm,before skip=0mm,after skip=5mm},
+  note/.style={colback=tealbg,colframe=teal,boxrule=1.2pt,arc=2.5mm,left=4mm,right=4mm,top=2.8mm,bottom=2.8mm}
 }
 
 \begin{document}
-\fontsize{24.5}{30.5}\selectfont
+\fontsize{24}{30}\selectfont
 
-% ==================== BANDEAU TITRE INSTITUTIONNEL ====================
-\begin{tcolorbox}[colback=primary,colframe=primary,arc=4mm,left=10mm,right=10mm,top=5.5mm,bottom=5.5mm,after skip=5.5mm]
+% ==================== EN-TETE PLEINE LARGEUR ====================
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=4mm,left=9mm,right=9mm,top=5mm,bottom=5mm,after skip=5mm]
   \color{white}
   \begin{minipage}[c]{0.78\textwidth}
-    {\fontsize{41}{49}\selectfont\bfseries L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[3mm]
-    {\fontsize{24.5}{30}\selectfont\itshape Évaluation économétrique et statistique sur les 5 grands championnats européens (2015--2025)}\\[4.5mm]
-    {\fontsize{20.5}{25.5}\selectfont \textbf{Oussama Missaoui} — 1\textsuperscript{ère} année Élèves-Ingénieurs en Statistique \& Analyse de l'Information (ESSAI) \quad|\quad \texttt{oussama.missaoui@essai.ucar.tn}}
+    {\fontsize{40}{48}\selectfont\bfseries L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[2.5mm]
+    {\fontsize{24}{29.5}\selectfont\itshape Analyse économétrique des 5 grands championnats européens (2015--2025) — Expérience naturelle COVID-19}\\[4mm]
+    {\fontsize{20}{25}\selectfont \textbf{Oussama Missaoui} — 1\textsuperscript{ère} année Élèves-Ingénieurs en Statistique \& Analyse de l'Information (ESSAI) \quad|\quad \texttt{oussama.missaoui@essai.ucar.tn}}
   \end{minipage}
   \hfill
   \begin{minipage}[c]{0.19\textwidth}
-    \begin{tcolorbox}[colback=white,colframe=secondary,arc=3mm,left=3mm,right=3mm,top=3mm,bottom=3mm]
-      \color{primary}\centering
-      \qrcode[height=3.6cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[2mm]
-      {\large\bfseries Code \& Données R}\\[1mm]
-      {\normalsize\color{accent}\textbf{Utilisation de l'IA : Partielle -- 40\,\%}}
+    \begin{tcolorbox}[colback=white,colframe=teal,arc=3mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm]
+      \color{navy}\centering
+      \qrcode[height=3.4cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[1.5mm]
+      {\large\bfseries Dépôt GitHub \& Code}\\[1mm]
+      {\normalsize\color{crimson}\textbf{Utilisation de l'IA : Partielle -- 40\,\%}}
     \end{tcolorbox}
   \end{minipage}
 \end{tcolorbox}
 
-% ==================== GRILLE SYNCHRONISÉE EN 4 COLONNES ====================
+% ==================== GRILLE 4 COLONNES x 3 MODULES ====================
 \noindent
-% -------------------- COLONNE 1 : CADRE, DONNÉES & PIPELINE --------------------
+% -------------------- COLONNE 1 (BLEU MARINE : METHODOLOGIE) --------------------
 \begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[posterbox,title=1. Problématique \& Cadre Théorique]
-    \textbf{Question de recherche :} L'avantage du terrain provient-il de la pression exercée par le public ou de facteurs structurels invariants (absence de déplacement, repères spatiaux) ?
-    \vspace{2.5mm}
+  \begin{tcolorbox}[kpi]
+    \centering\textbf{CORPUS EMPIRIQUE}\\[1mm]
+    {\fontsize{30}{35}\selectfont\bfseries\color{navy} \TotalMatches{} Matchs} \quad ($0\,\%$ NA)
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[cardnavy,title=1.1 Problématique \& Cadre Théorique]
+    \textbf{Hypothèse centrale :} Isoler l'effet pur des spectateurs sur la performance locale grâce aux matchs joués à huis clos :
     \begin{enumerate}
-      \item \textbf{Social Facilitation :} stimulation psychologique des locaux par les encouragements.
-      \item \textbf{Referee Bias :} asymétrie des décisions arbitrales sous pression acoustique.
-      \item \textbf{Facteurs matériels :} fatigue du voyage et familiarité avec la pelouse.
+      \item \textbf{Social Facilitation :} stimulation psychologique des locaux par le soutien du stade.
+      \item \textbf{Referee Bias :} biais disciplinaire des arbitres sous pression acoustique.
+      \item \textbf{Facteurs matériels :} fatigue du voyage et repères visuels invariants.
     \end{enumerate}
   \end{tcolorbox}
 
-  \begin{tcolorbox}[posterbox,title=2. Corpus Empirique \& Régimes]
-    \textbf{Expérience naturelle (COVID-19) :} \TotalMatches{} matchs complets (\texttt{football-data.co.uk}, 10 saisons, 5 ligues, $0\,\%$ NA) répartis en 3 régimes :
+  \begin{tcolorbox}[cardnavy,title=1.2 Structure des Données & Pipeline R,after skip=0mm]
+    \textbf{3 régimes comparés (\texttt{football-data.co.uk}) :}
     \begin{itemize}
-      \item \textbf{Pré-COVID} ($n = \NPre$) : août 2015 -- fév. 2020.
-      \item \textbf{Huis clos} ($n = \NClos$) : mars 2020 -- mai 2021.
-      \item \textbf{Post-COVID} ($n = \NPost$) : août 2021 -- 2025.
+      \item \textbf{Pré-COVID} ($n=\NPre$) : août 2015 -- fév. 2020.
+      \item \textbf{Huis clos} ($n=\NClos$) : mars 2020 -- mai 2021.
+      \item \textbf{Post-COVID} ($n=\NPost$) : août 2021 -- 2025.
     \end{itemize}
-
-    \vspace{2.5mm}
+    \vspace{2mm}
     \begin{center}
       \begin{tabular}{lccc}
         \toprule
-        \textbf{Indicateur moyen} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
+        \textbf{Indicateur} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
         \midrule
-        Victoire Domicile & \textbf{\HWPre\,\%} & \textbf{\HWClos\,\%} & \textbf{\HWPost\,\%} \\
+        Victoire Dom. & \textbf{\HWPre\,\%} & \textbf{\HWClos\,\%} & \textbf{\HWPost\,\%} \\
         Match Nul & \DRPre\,\% & \DRClos\,\% & \DRPost\,\% \\
-        Victoire Extérieur & \AWPre\,\% & \AWClos\,\% & \AWPost\,\% \\
-        Diff. buts ($\Delta G$) & $\GDPre$ & $\GDClos$ & $\GDPost$ \\
-        Surplus jaunes ($\Delta Y$) & $\YDPre$ & $\YDClos$ & $\YDPost$ \\
+        Victoire Ext. & \AWPre\,\% & \AWClos\,\% & \AWPost\,\% \\
+        $\Delta$ Buts ($\Delta G$) & $\GDPre$ & $\GDClos$ & $\GDPost$ \\
+        $\Delta$ Jaunes ($\Delta Y$) & $\YDPre$ & $\YDClos$ & $\YDPost$ \\
         \bottomrule
       \end{tabular}
     \end{center}
-  \end{tcolorbox}
-
-  \begin{tcolorbox}[posterbox,title=3. Architecture du Pipeline R,after skip=0mm]
-    \textbf{Flux reproductible (\texttt{R/run\_all.R} en $<10\text{ s}$) :}
-    \begin{itemize}
-      \item \texttt{01\_download\_clean.R} : fusion des 50 CSV et typage des dates.
-      \item \texttt{02\_eda\_visuals.R} : intervalles de confiance à 95\,\% et figures PDF.
-      \item \texttt{03\_statistical\_models.R} : tests $\chi^2$, ANOVA et modèle Logit.
-      \item \texttt{04\_export\_latex\_macros.R} : synchronisation automatique avec ce poster.
-    \end{itemize}
+    \vspace{2mm}
+    \textbf{Reproductibilité :} Pipeline modulaire R (\texttt{01\_clean} $\to$ \texttt{02\_eda} $\to$ \texttt{03\_models} $\to$ \texttt{04\_sync\_tex}) exécuté en $<10\text{ s}$.
   \end{tcolorbox}
 \end{minipage}
 \hfill
-% -------------------- COLONNE 2 : ANALYSE EXPLORATOIRE --------------------
+% -------------------- COLONNE 2 (SARCELLE : RESULTATS DESCRIPIFS) --------------------
 \begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpibox]
-    \textbf{KPI 1 — Effet Huis Clos :} Chute de \textbf{$-5,3$ points} du taux de victoire à domicile ($-11,6\,\%$ en relatif)
+  \begin{tcolorbox}[kpi]
+    \centering\textbf{CHUTE VICTOIRES LOCALES}\\[1mm]
+    {\fontsize{30}{35}\selectfont\bfseries\color{teal} $-5,3$ pts} \quad ($-11,6\,\%$ relatif)
   \end{tcolorbox}
-  \vspace{5.5mm}
 
-  \begin{tcolorbox}[posterbox,title=4. Hétérogénéité par Championnat]
+  \begin{tcolorbox}[cardteal,title=2.1 Hétérogénéité par Championnat]
     \begin{center}
       \includegraphics[width=\linewidth]{figures/01_home_win_rate_by_league.pdf}
     \end{center}
-    \begin{tcolorbox}[callout]
-      \textbf{Convergence européenne :} Les 5 grands championnats enregistrent simultanément un recul net de la victoire à domicile à huis clos, suivi d'un rétablissement immédiat dès la réouverture des stades.
+    \begin{tcolorbox}[note]
+      \textbf{Convergence européenne :} Les 5 grands championnats subissent simultanément un recul net de la victoire à domicile sans public, suivi d'un rebond immédiat dès la réouverture.
     \end{tcolorbox}
   \end{tcolorbox}
 
-  \begin{tcolorbox}[posterbox,title=5. Distribution de l'Avantage au Score,after skip=0mm]
+  \begin{tcolorbox}[cardteal,title=2.2 Distribution de l'Avantage au Score,after skip=0mm]
     \begin{center}
       \includegraphics[width=\linewidth]{figures/02_goal_diff_distribution.pdf}
     \end{center}
-    \begin{tcolorbox}[callout]
-      \textbf{Contraction de la marge :} La différence de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) est divisée par deux sans spectateurs ($\GDPre \to \GDClos$), au profit direct des victoires à l'extérieur ($+5,0$ pts).
+    \begin{tcolorbox}[note]
+      \textbf{Contraction de la marge :} La différence de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) est divisée par deux à huis clos ($\GDPre \to \GDClos$), profitant aux victoires extérieures ($+5,0$ pts).
     \end{tcolorbox}
   \end{tcolorbox}
 \end{minipage}
 \hfill
-% -------------------- COLONNE 3 : MÉCANISMES CAUSAUX --------------------
+% -------------------- COLONNE 3 (SARCELLE : MECANISMES CAUSAUX) --------------------
 \begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpibox]
-    \textbf{KPI 2 — Biais Arbitral :} Surplus de cartons jaunes visiteurs divisé par deux ($\YDPre \to \YDClos$)
+  \begin{tcolorbox}[kpi]
+    \centering\textbf{SURPLUS JAUNES VISITEURS}\\[1mm]
+    {\fontsize{30}{35}\selectfont\bfseries\color{teal} $-50\,\%$} \quad ($\YDPre \to \YDClos$)
   \end{tcolorbox}
-  \vspace{5.5mm}
 
-  \begin{tcolorbox}[posterbox,title=6. Domination dans le Jeu (Tirs Cadrés)]
+  \begin{tcolorbox}[cardteal,title=3.1 Canal Offensif : Tirs Cadrés]
     \begin{center}
       \includegraphics[width=\linewidth]{figures/03_shots_on_target_diff.pdf}
     \end{center}
-    \begin{tcolorbox}[callout]
-      \textbf{Canal offensif :} L'écart moyen de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$) fléchit à huis clos, confirmant que le soutien du public amplifie l'intensité offensive des équipes recevantes.
+    \begin{tcolorbox}[note]
+      \textbf{Intensité offensive :} L'écart moyen de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$) fléchit à huis clos, confirmant que la ferveur du stade stimule la prise de risque offensive des locaux.
     \end{tcolorbox}
   \end{tcolorbox}
 
-  \begin{tcolorbox}[posterbox,title=7. Pression sur l'Arbitrage,after skip=0mm]
+  \begin{tcolorbox}[cardteal,title=3.2 Canal Disciplinaire : Arbitrage,after skip=0mm]
     \begin{center}
       \includegraphics[width=\linewidth]{figures/04_referee_bias_vs_goals.pdf}
     \end{center}
-    \begin{tcolorbox}[callout]
-      \textbf{Canal disciplinaire :} En présence de la foule, les visiteurs reçoivent en moyenne $+\YDPre$ carton jaune de plus que les locaux. Sans public, cette asymétrie chute de moitié ($\YDClos$).
+    \begin{tcolorbox}[note]
+      \textbf{Pression sur l'arbitre :} Avec spectateurs, les visiteurs reçoivent $+\YDPre$ carton jaune de plus que les locaux. Sans public, cette asymétrie chute de moitié ($\YDClos$).
     \end{tcolorbox}
   \end{tcolorbox}
 \end{minipage}
 \hfill
-% -------------------- COLONNE 4 : INFÉRENCE & SYNTHÈSE --------------------
+% -------------------- COLONNE 4 (ROUGE BRIQUE : ECONOMETRIE & CONCLUSION) --------------------
 \begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpibox]
-    \textbf{KPI 3 — Effet Pur (Logit) :} \textbf{$-14\,\%$} de chances de victoire à domicile à huis clos ($\text{OR} = 0,86$)
+  \begin{tcolorbox}[kpi]
+    \centering\textbf{EFFET PUR HUIS CLOS (LOGIT)}\\[1mm]
+    {\fontsize{30}{35}\selectfont\bfseries\color{crimson} $\text{OR} = 0,86$} \quad ($-14\,\%$ chances)
   \end{tcolorbox}
-  \vspace{5.5mm}
 
-  \begin{tcolorbox}[posterbox,title=8. Tests & Spécification Économétrique]
-    \textbf{Validation globale des ruptures :}
-    \begin{itemize}
-      \item \textbf{Indépendance ($\chi^2$) :} $\chi^2 = 22,83$, $\text{ddl} = 4$, $p = 1,1 \times 10^{-5}$.
-      \item \textbf{ANOVA sur $\Delta G$ :} $F(2, 18006) = 11,26$, $p < 10^{-5}$.
-    \end{itemize}
-
-    \vspace{2mm}
-    \textbf{Régression logistique binomiale :}
+  \begin{tcolorbox}[cardred,title=4.1 Tests & Modélisation Logit]
+    \textbf{Validation des ruptures :} $\chi^2 = 22,83$ ($p = 1,1 \times 10^{-5}$) et ANOVA $\Delta G$ : $F(2, 18006) = 11,26$ ($p < 10^{-5}$).
     \[
-      \log\left(\frac{p_i}{1-p_i}\right) = \beta_0 + \beta_1 \mathbb{I}_{\text{HuisClos},i} + \beta_2 \mathbb{I}_{\text{Post},i} + \beta_3 \Delta\text{SOT}_i + \beta_4 \Delta Y_i + \beta_5 \Delta F_i
+      \log\left(\frac{p_i}{1-p_i}\right) = \beta_0 + \beta_1 \mathbb{I}_{\text{Clos},i} + \beta_2 \mathbb{I}_{\text{Post},i} + \beta_3 \Delta\text{SOT}_i + \beta_4 \Delta Y_i + \beta_5 \Delta F_i
     \]
-
     \begin{center}
       \begin{tabular}{lccc}
         \toprule
-        \textbf{Variable explicative} & \textbf{OR} & \textbf{IC 95\,\%} & \textbf{Signif.} \\
+        \textbf{Variable} & \textbf{OR} & \textbf{IC 95\,\%} & \textbf{Signif.} \\
         \midrule
-        Huis clos (vs Pré-COVID) & \textbf{0,86} & $[0,78\,;\,0,94]$ & $p < 0,01$ \\
-        Post-COVID (vs Pré-COVID) & \textbf{0,91} & $[0,85\,;\,0,97]$ & $p < 0,01$ \\
-        Diff. Tirs Cadrés ($\Delta\text{SOT}$) & \textbf{1,39} & $[1,37\,;\,1,41]$ & $p < 0,001$ \\
+        Huis clos (vs Pré) & \textbf{0,86} & $[0,78\,;\,0,94]$ & $p < 0,01$ \\
+        Post-COVID (vs Pré) & \textbf{0,91} & $[0,85\,;\,0,97]$ & $p < 0,01$ \\
+        $\Delta$ Tirs Cadrés ($\Delta\text{SOT}$) & \textbf{1,39} & $[1,37\,;\,1,41]$ & $p < 0,001$ \\
         Surplus Jaunes ($\Delta Y$) & \textbf{1,02} & $[1,00\,;\,1,04]$ & $p < 0,05$ \\
-        Diff. Fautes ($\Delta F$) & 0,996 & $[0,99\,;\,1,00]$ & n.s. \\
+        $\Delta$ Fautes ($\Delta F$) & 0,996 & $[0,99\,;\,1,00]$ & n.s. \\
         \bottomrule
       \end{tabular}
     \end{center}
   \end{tcolorbox}
 
-  \begin{tcolorbox}[posterbox,title=9. Conclusion, Limites & Perspectives,after skip=0mm]
-    \begin{tcolorbox}[colback=goldbg,colframe=accent,boxrule=1.5pt,arc=3mm]
-      \textbf{Synthèse :} À niveau de jeu égal, le huis clos réduit les chances de victoire locale de \textbf{14\,\%}. Le public explique environ la \textbf{moitié} de l'avantage du terrain ; l'autre moitié relève des facteurs structurels.
+  \begin{tcolorbox}[cardred,title=4.2 Synthèse, Limites & Extensions,after skip=0mm]
+    \begin{tcolorbox}[colback=amberbg,colframe=crimson,boxrule=1.4pt,arc=2.5mm]
+      \textbf{Conclusion :} À domination offensive et disciplinaire égale, le huis clos réduit les chances de victoire locale de \textbf{14\,\%}. Le public explique environ la \textbf{moitié} de l'avantage du terrain ; l'autre moitié relève des facteurs structurels.
     \end{tcolorbox}
-
-    \vspace{2.5mm}
-    \textbf{Limites & Extensions méthodologiques :}
+    \vspace{2mm}
+    \textbf{Limites & Perspectives :}
     \begin{itemize}
-      \item Ajout d'un score \textbf{Elo dynamique} pour contrôler la force intrinsèque des clubs.
+      \item Intégration d'un classement \textbf{Elo dynamique} pour contrôler la force intrinsèque des équipes.
       \item Modèle multinomial (1/N/2) avec effets aléatoires par arbitre et jauges partielles.
     \end{itemize}
   \end{tcolorbox}
@@ -245,9 +193,9 @@
 
 % ==================== PIED DE PAGE INSTITUTIONNEL ====================
 \vfill
-\begin{tcolorbox}[colback=softbg,colframe=primary,boxrule=1.5pt,arc=3mm,left=8mm,right=8mm,top=3mm,bottom=3mm,before skip=4mm,after skip=0mm]
-  \fontsize{18}{22}\selectfont\color{primary}
-  \textbf{École Supérieure de la Statistique et de l'Analyse de l'Information (ESSAI)} — Université de Carthage \hfill \textbf{Dépôt GitHub :} \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study} \hfill \textbf{Année universitaire :} 2025--2026
+\begin{tcolorbox}[colback=slatebg,colframe=navy,boxrule=1.5pt,arc=3mm,left=8mm,right=8mm,top=2.8mm,bottom=2.8mm,before skip=3mm,after skip=0mm]
+  \fontsize{18}{22}\selectfont\color{navy}
+  \textbf{École Supérieure de la Statistique et de l'Analyse de l'Information (ESSAI)} — Université de Carthage \hfill \textbf{GitHub :} \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study} \hfill \textbf{2025--2026}
 \end{tcolorbox}
 
 \end{document}
