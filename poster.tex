@@ -1,8 +1,8 @@
-\documentclass[a0paper,portrait]{article}
+\documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[paperwidth=841mm,paperheight=1189mm,margin=22mm]{geometry}
+\usepackage[paperwidth=1189mm,paperheight=841mm,margin=18mm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -31,64 +31,69 @@
     colframe=primary,
     coltitle=white,
     fonttitle=\bfseries\Large,
-    boxrule=2.5pt,
-    arc=4mm,
-    toptitle=3.5mm,
-    bottomtitle=3.5mm,
-    left=6mm,
-    right=6mm,
-    top=4.5mm,
-    bottom=4.5mm,
-    before skip=7mm,
-    after skip=7mm
+    boxrule=2.2pt,
+    arc=3.5mm,
+    toptitle=3mm,
+    bottomtitle=3mm,
+    left=5mm,
+    right=5mm,
+    top=4mm,
+    bottom=4mm,
+    before skip=5mm,
+    after skip=5mm
   }
 }
 
 \begin{document}
-\fontsize{23}{29}\selectfont
+\fontsize{20}{25}\selectfont
 
-% ==================== BANDEAU TITRE ====================
-\begin{tcolorbox}[colback=primary,colframe=primary,arc=5mm,left=10mm,right=10mm,top=7mm,bottom=7mm]
+% ==================== BANDEAU TITRE PLEINE LARGEUR ====================
+\begin{tcolorbox}[colback=primary,colframe=primary,arc=4mm,left=9mm,right=9mm,top=6mm,bottom=6mm]
   \color{white}
-  \begin{minipage}[c]{0.75\textwidth}
-    {\fontsize{44}{52}\selectfont\bfseries L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[4mm]
-    {\fontsize{26}{32}\selectfont\itshape Analyse économétrique et statistique des 5 grands championnats européens (2015--2025)}\\[5mm]
-    {\fontsize{21}{26}\selectfont \textbf{Oussama Missaoui} -- 1\textsuperscript{ère} année Élèves-Ingénieurs en Statistique \& Analyse de l'Information (ESSAI)}\\[2mm]
-    {\fontsize{18}{22}\selectfont \texttt{oussama.missaoui@essai.ucar.tn} \quad | \quad Données : \texttt{football-data.co.uk}}
+  \begin{minipage}[c]{0.78\textwidth}
+    {\fontsize{38}{46}\selectfont\bfseries L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[3mm]
+    {\fontsize{23}{28}\selectfont\itshape Analyse économétrique et statistique des 5 grands championnats européens (2015--2025)}\\[4mm]
+    {\fontsize{19}{24}\selectfont \textbf{Oussama Missaoui} — 1\textsuperscript{ère} année Élèves-Ingénieurs en Statistique \& Analyse de l'Information (ESSAI) \quad|\quad \texttt{oussama.missaoui@essai.ucar.tn}}
   \end{minipage}
   \hfill
-  \begin{minipage}[c]{0.22\textwidth}
-    \begin{tcolorbox}[colback=white,colframe=secondary,arc=3mm,left=4mm,right=4mm,top=4mm,bottom=4mm]
+  \begin{minipage}[c]{0.19\textwidth}
+    \begin{tcolorbox}[colback=white,colframe=secondary,arc=3mm,left=3mm,right=3mm,top=3mm,bottom=3mm]
       \color{primary}\centering
-      \qrcode[height=4.2cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[3mm]
-      {\large\bfseries Dépôt GitHub \& Code}\\[2mm]
-      {\normalsize\color{accent}\textbf{Utilisation de l'IA : Partielle -- 40\,\%}}
+      \qrcode[height=3.4cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[2mm]
+      {\normalsize\bfseries Dépôt GitHub \& Code}\\[1mm]
+      {\small\color{accent}\textbf{Utilisation de l'IA : Partielle -- 40\,\%}}
     \end{tcolorbox}
   \end{minipage}
 \end{tcolorbox}
 
-\vspace{3mm}
+\vspace{2mm}
 
-% ==================== CORPS EN 3 COLONNES ====================
-\begin{multicols}{3}
-\setlength{\columnsep}{14mm}
+% ==================== CORPS EN 4 COLONNES ====================
+\begin{multicols}{4}
+\setlength{\columnsep}{11mm}
 
 % -------------------- COLONNE 1 --------------------
-\begin{tcolorbox}[posterbox,title=1. Problématique \& Données (EDA)]
-  \textbf{Question centrale :} L'avantage de jouer à domicile provient-il de la ferveur du public (pression sur l'arbitre et motivation) ou de facteurs structurels (absence de voyage, repères visuels) ?
+\begin{tcolorbox}[posterbox,title=1. Contexte, Données \& Méthodologie]
+  \textbf{Problématique :} L'avantage du terrain dans le football européen provient-il du soutien du public (encouragements et pression sur l'arbitre) ou de facteurs structurels (absence de voyage, repères visuels) ?
 
-  \vspace{3mm}
+  \vspace{2.5mm}
   \textbf{Expérience naturelle (COVID-19) :}
   \begin{itemize}
-    \item \textbf{Échantillon :} $N = 18\,009$ matchs complets sur 10 saisons (2015--2025) dans 5 ligues (Premier League, Ligue 1, Bundesliga, Serie A, La Liga) avec $0\,\%$ de valeurs manquantes.
-    \item \textbf{3 régimes comparés :} \emph{Pré-COVID} (2015--fév. 2020), \emph{Huis clos} (mars 2020--mai 2021) et \emph{Post-COVID} (août 2021--2025).
+    \item \textbf{Source :} \texttt{football-data.co.uk}, couvrant 10 saisons (2015--2025) des 5 ligues majeures (Premier League, Ligue 1, Bundesliga, Serie A, La Liga).
+    \item \textbf{Nettoyage :} $N = 18\,009$ matchs complets retenus pour l'inférence ($0\,\%$ de valeurs manquantes).
+    \item \textbf{3 régimes comparés :}
+      \begin{enumerate}
+        \item \emph{Pré-COVID} : août 2015 -- fév. 2020.
+        \item \emph{Huis clos} : mars 2020 -- mai 2021.
+        \item \emph{Post-COVID} : août 2021 -- 2025.
+      \end{enumerate}
   \end{itemize}
 
-  \vspace{3mm}
+  \vspace{2.5mm}
   \begin{center}
     \begin{tabular}{lccc}
       \toprule
-      \textbf{Indicateur moyen} & \textbf{Pré-COVID} & \textbf{Huis clos} & \textbf{Post-COVID} \\
+      \textbf{Indicateur moyen} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
       \midrule
       Victoire Domicile & \textbf{45,6\,\%} & \textbf{40,3\,\%} & \textbf{46,4\,\%} \\
       Diff. de buts ($\Delta G$) & $+0,34$ & $+0,17$ & $+0,32$ \\
@@ -98,41 +103,42 @@
   \end{center}
 \end{tcolorbox}
 
-\begin{tcolorbox}[posterbox,title=2. Évolution par Championnat]
-  \begin{center}
-    \includegraphics[width=\linewidth]{figures/01_home_win_rate_by_league.pdf}
-  \end{center}
-  \textbf{Constat :} Tous les championnats subissent une chute nette du taux de victoire à domicile à huis clos ($-5,5$ points en moyenne, soit $-12\,\%$ en relatif), suivie d'un retour immédiat dès la réouverture des stades.
-\end{tcolorbox}
-
 % -------------------- COLONNE 2 --------------------
-\begin{tcolorbox}[posterbox,title=3. Distribution de l'Avantage au Score]
+\begin{tcolorbox}[posterbox,title=2. Hétérogénéité par Championnat]
   \begin{center}
-    \includegraphics[width=\linewidth]{figures/02_goal_diff_distribution.pdf}
+    \includegraphics[width=0.95\linewidth]{figures/01_home_win_rate_by_league.pdf}
   \end{center}
-  La différence de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) est divisée par deux sans spectateurs ($+0,34 \to +0,17$), confirmant que le public amplifie directement l'efficacité offensive locale.
+  \textbf{Chute généralisée :} Tous les championnats subissent un repli du taux de victoire à domicile à huis clos ($-5,3$ points en moyenne, soit $-11,6\,\%$ en relatif), suivi d'un rebond immédiat dès le retour des spectateurs.
 \end{tcolorbox}
 
-\begin{tcolorbox}[posterbox,title=4. Domination dans le Jeu (Tirs Cadrés)]
+\begin{tcolorbox}[posterbox,title=3. Distribution de l'Écart de Buts]
   \begin{center}
-    \includegraphics[width=\linewidth]{figures/03_shots_on_target_diff.pdf}
+    \includegraphics[width=0.95\linewidth]{figures/02_goal_diff_distribution.pdf}
   \end{center}
-  L'écart de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$) fléchit significativement à huis clos, traduisant une baisse d'intensité offensive des équipes recevantes.
+  La différence de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) est divisée par deux sans public ($+0,34 \to +0,17$).
 \end{tcolorbox}
 
 % -------------------- COLONNE 3 --------------------
-\begin{tcolorbox}[posterbox,title=5. Pression sur l'Arbitrage]
+\begin{tcolorbox}[posterbox,title=4. Domination dans le Jeu (Tirs Cadrés)]
   \begin{center}
-    \includegraphics[width=\linewidth]{figures/04_referee_bias_vs_goals.pdf}
+    \includegraphics[width=0.95\linewidth]{figures/03_shots_on_target_diff.pdf}
   \end{center}
-  \textbf{Biais disciplinaire :} En présence du public, les visiteurs écopent de $+0,38$ carton jaune de plus que les locaux. À huis clos, ce surplus chute de moitié ($+0,19$).
+  \textbf{Canal offensif :} L'écart de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$) fléchit significativement à huis clos, confirmant que la ferveur du stade stimule l'intensité offensive locale.
 \end{tcolorbox}
 
-\begin{tcolorbox}[posterbox,title=6. Modélisation \& Inférence Statistique]
+\begin{tcolorbox}[posterbox,title=5. Pression sur l'Arbitrage]
+  \begin{center}
+    \includegraphics[width=0.95\linewidth]{figures/04_referee_bias_vs_goals.pdf}
+  \end{center}
+  \textbf{Canal disciplinaire :} En présence de la foule, les visiteurs reçoivent $+0,38$ carton jaune de plus que les locaux. À huis clos, ce surplus est réduit de moitié ($+0,19$).
+\end{tcolorbox}
+
+% -------------------- COLONNE 4 --------------------
+\begin{tcolorbox}[posterbox,title=6. Inférence \& Modèle Logit]
   \textbf{Tests d'hypothèses :}
   \begin{itemize}
     \item \textbf{Test du $\chi^2$ (Issue vs Période) :} $\chi^2 = 22,83$, $p = 1,1 \times 10^{-5}$.
-    \item \textbf{ANOVA sur $\Delta G$ :} $F(2, 18008) = 11,26$, $p < 10^{-5}$.
+    \item \textbf{ANOVA sur $\Delta G$ :} $F(2, 18006) = 11,26$, $p < 10^{-5}$.
   \end{itemize}
 
   \vspace{2mm}
@@ -146,8 +152,8 @@
       \toprule
       \textbf{Variable explicative} & \textbf{Odds Ratio (OR)} & \textbf{Signif.} \\
       \midrule
-      Période : Huis clos (vs Pré-COVID) & \textbf{0,86} & $p < 0,01$ \\
-      Période : Post-COVID (vs Pré-COVID) & \textbf{0,91} & $p < 0,01$ \\
+      Période : Huis clos (vs Pré) & \textbf{0,86} & $p < 0,01$ \\
+      Période : Post-COVID (vs Pré) & \textbf{0,91} & $p < 0,01$ \\
       Diff. Tirs Cadrés ($\Delta\text{SOT}$) & \textbf{1,39} & $p < 0,001$ \\
       Surplus Cartons Jaunes ($\Delta Y$) & \textbf{1,02} & $p < 0,05$ \\
       Diff. Fautes ($\Delta F$) & 0,996 & n.s. \\
@@ -156,11 +162,14 @@
   \end{center}
 \end{tcolorbox}
 
-\begin{tcolorbox}[posterbox,title=7. Conclusion \& Reproductibilité]
-  \textbf{Conclusion :} À jeu égal, le huis clos réduit les chances de victoire à domicile de $14\,\%$ ($\text{OR} = 0,86$). La foule explique environ la moitié de l'avantage du terrain via le soutien offensif et la pression sur l'arbitre.
+\begin{tcolorbox}[posterbox,title=7. Conclusion, Limites \& Code]
+  \textbf{Conclusion :} À niveau de jeu égal, le huis clos réduit les chances de victoire à domicile de $14\,\%$ ($\text{OR} = 0,86$). Le public explique environ la moitié de l'avantage du terrain.
 
   \vspace{2mm}
-  \textbf{Reproductibilité :} Pipeline R complet exécutable via \texttt{R/run\_all.R}. Dépôt : \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study} (ESSAI -- 2025/2026).
+  \textbf{Limites :} Absence de contrôle de la valeur des effectifs (Elo / budgets) et des jauges sanitaires partielles.
+
+  \vspace{2mm}
+  \textbf{Reproductibilité :} Pipeline R complet exécutable via \texttt{R/run\_all.R}. Dépôt : \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}.
 \end{tcolorbox}
 
 \end{multicols}
