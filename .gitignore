@@ -1,7 +1,9 @@
 .Rhistory
 .RData
 .Rproj.user/
-data/raw/
-data/clean/
-*.rds
-.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+__pycache__/
