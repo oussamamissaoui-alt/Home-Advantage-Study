@@ -23,7 +23,9 @@ cat("\n-------------------------------------------------------------------------
 
 # 3. Inférence Statistique et Modélisation
 cat(">>> Étape 3 / 3 : Inférence statistique et modélisation (03_statistical_inference.R)\n")
+source("R/04_export_latex_macros.R", encoding = "UTF-8")
 source("R/03_statistical_inference.R", encoding = "UTF-8")
+source("R/04_export_latex_macros.R", encoding = "UTF-8")
 
 end_time <- Sys.time()
 execution_time <- end_time - start_time
