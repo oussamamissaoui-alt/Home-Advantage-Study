@@ -1,0 +1,10 @@
+Version: 1.0
+RestoreWorkspace: Default
+SaveWorkspace: Default
+AlwaysSaveHistory: Default
+EnableCodeIndexing: True
+UseSpacesForTab: True
+NumSpacesForTab: 2
+Encoding: UTF-8
+RWeaveType: Sweave
+LaTeX: PdfLaTeX
