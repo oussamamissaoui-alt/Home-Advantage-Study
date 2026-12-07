@@ -2,7 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[paperwidth=1189mm,paperheight=841mm,margin=12mm]{geometry}
+\usepackage[paperwidth=1189mm,paperheight=841mm,margin=16mm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -16,186 +16,172 @@
 
 \input{metrics.tex}
 
-\definecolor{navy}{HTML}{162B4D}
-\definecolor{teal}{HTML}{007A78}
-\definecolor{crimson}{HTML}{B83227}
-\definecolor{slatebg}{HTML}{F1F5F9}
-\definecolor{tealbg}{HTML}{E6F4F3}
-\definecolor{amberbg}{HTML}{FEF7E8}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{rust}{HTML}{B84A27}
+\definecolor{teal}{HTML}{1F6E8C}
+\definecolor{softgray}{HTML}{F5F7FA}
+\definecolor{warmbg}{HTML}{FDF6F2}
 
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal}
 
-\tcbset{
-  cardnavy/.style={colback=white,colframe=navy,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
-  cardteal/.style={colback=white,colframe=teal,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
-  cardred/.style={colback=white,colframe=crimson,coltitle=white,fonttitle=\bfseries\Large,boxrule=2.2pt,arc=3mm,toptitle=3mm,bottomtitle=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm,before skip=0mm,after skip=5mm},
-  kpi/.style={colback=slatebg,colframe=navy,boxrule=1.5pt,arc=3mm,left=4mm,right=4mm,top=3mm,bottom=3mm,before skip=0mm,after skip=5mm},
-  note/.style={colback=tealbg,colframe=teal,boxrule=1.2pt,arc=2.5mm,left=4mm,right=4mm,top=2.8mm,bottom=2.8mm}
+\newcommand{\secTitle}[1]{%
+  \vspace{4mm}
+  {\fontsize{29}{34}\selectfont\bfseries\color{navy} #1}\\[1.5mm]
+  {\color{rust}\rule{\linewidth}{2.2pt}}\\[3.5mm]
 }
 
 \begin{document}
-\fontsize{24}{30}\selectfont
+\fontsize{22.5}{28.5}\selectfont
 
-% ==================== EN-TETE PLEINE LARGEUR ====================
-\begin{tcolorbox}[colback=navy,colframe=navy,arc=4mm,left=9mm,right=9mm,top=5mm,bottom=5mm,after skip=5mm]
-  \color{white}
-  \begin{minipage}[c]{0.78\textwidth}
-    {\fontsize{40}{48}\selectfont\bfseries L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[2.5mm]
-    {\fontsize{24}{29.5}\selectfont\itshape Analyse économétrique des 5 grands championnats européens (2015--2025) — Expérience naturelle COVID-19}\\[4mm]
-    {\fontsize{20}{25}\selectfont \textbf{Oussama Missaoui} — 1\textsuperscript{ère} année Élèves-Ingénieurs en Statistique \& Analyse de l'Information (ESSAI) \quad|\quad \texttt{oussama.missaoui@essai.ucar.tn}}
+% ==================== EN-TETE STYLE ESSAI ====================
+\begin{tcolorbox}[colback=softgray,colframe=navy,boxrule=0pt,toprule=4pt,bottomrule=2.5pt,arc=0mm,left=8mm,right=8mm,top=6mm,bottom=6mm]
+  \begin{minipage}[c]{0.80\textwidth}
+    {\fontsize{38}{46}\selectfont\bfseries\color{navy} From 45.6\% to 40.3\%: Does Home Advantage Survive Behind Closed Doors?}\\[2.5mm]
+    {\fontsize{24}{30}\selectfont\itshape\color{teal} Econometric and statistical analysis of Europe's Big-5 football leagues, 2015--2025}\\[4mm]
+    {\fontsize{21}{26}\selectfont \textbf{Oussama Missaoui} — 1\textsuperscript{st}-year Statistics \& Information Analysis Engineering (ESSAI) \quad|\quad \texttt{oussama.missaoui@essai.ucar.tn}}
   \end{minipage}
   \hfill
-  \begin{minipage}[c]{0.19\textwidth}
-    \begin{tcolorbox}[colback=white,colframe=teal,arc=3mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm]
-      \color{navy}\centering
-      \qrcode[height=3.4cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[1.5mm]
-      {\large\bfseries Dépôt GitHub \& Code}\\[1mm]
-      {\normalsize\color{crimson}\textbf{Utilisation de l'IA : Partielle -- 40\,\%}}
-    \end{tcolorbox}
+  \begin{minipage}[c]{0.17\textwidth}
+    \centering
+    \qrcode[height=3.6cm]{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\[1.5mm]
+    {\normalsize\bfseries\color{navy} GitHub Repository}
   \end{minipage}
 \end{tcolorbox}
 
-% ==================== GRILLE 4 COLONNES x 3 MODULES ====================
+\vspace{4mm}
+
+% ==================== GRILLE 3 COLONNES (MODELE ESSAI) ====================
 \noindent
-% -------------------- COLONNE 1 (BLEU MARINE : METHODOLOGIE) --------------------
-\begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpi]
-    \centering\textbf{CORPUS EMPIRIQUE}\\[1mm]
-    {\fontsize{30}{35}\selectfont\bfseries\color{navy} \TotalMatches{} Matchs} \quad ($0\,\%$ NA)
+% -------------------- COLONNE 1 : INTRODUCTION + DATA & CLEANING --------------------
+\begin{minipage}[t]{0.315\textwidth}
+  \secTitle{1. Introduction}
+  Home advantage (HA) in professional football is one of the most robust empirical regularities in sports economics: hosting teams historically win around \textbf{\HWPre\,\%} of matches. However, two competing explanations exist:
+  \begin{itemize}
+    \item \textbf{Crowd-driven mechanisms:} vocal encouragement boosting home players (\emph{social facilitation}) and acoustic pressure inducing unconscious \emph{referee bias}.
+    \item \textbf{Structural factors:} away-team travel fatigue and familiarity with stadium pitch dimensions.
+  \end{itemize}
+
+  \vspace{2mm}
+  \begin{center}
+    \begin{tabular}{ll}
+      \toprule
+      \textbf{Period} & \textbf{Stadium & Crowd Context} \\
+      \midrule
+      2015--Feb 2020 & Normal full-capacity attendance \\
+      Mar 2020--May 2021 & COVID-19 lockdown (\emph{huis clos}) \\
+      Aug 2021--2025 & Full reopening of European stadiums \\
+      \bottomrule
+    \end{tabular}\\[1.5mm]
+    {\normalsize\textbf{Table 1.} Natural experiment timeline across European leagues.}
+  \end{center}
+
+  \vspace{3mm}
+  \begin{tcolorbox}[colback=warmbg,colframe=rust,boxrule=0pt,leftrule=3.5pt,arc=0mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+    \textbf{Research question.} Does home advantage stem primarily from crowd presence, or does it persist when stadiums are empty? Specifically, how much do home win rates, goal margins, and referee yellow-card differentials drop behind closed doors?
   \end{tcolorbox}
 
-  \begin{tcolorbox}[cardnavy,title=1.1 Problématique \& Cadre Théorique]
-    \textbf{Hypothèse centrale :} Isoler l'effet pur des spectateurs sur la performance locale grâce aux matchs joués à huis clos :
-    \begin{enumerate}
-      \item \textbf{Social Facilitation :} stimulation psychologique des locaux par le soutien du stade.
-      \item \textbf{Referee Bias :} biais disciplinaire des arbitres sous pression acoustique.
-      \item \textbf{Facteurs matériels :} fatigue du voyage et repères visuels invariants.
-    \end{enumerate}
-  \end{tcolorbox}
+  \secTitle{2. Data and Cleaning}
+  \textbf{Sources.}
+  \begin{itemize}
+    \item \textbf{Football-Data.co.uk:} match-level results, shots on target, fouls, and cards across 5 leagues (Premier League, Ligue 1, Bundesliga, Serie A, La Liga) over 10 seasons (2015--2025).
+  \end{itemize}
 
-  \begin{tcolorbox}[cardnavy,title=1.2 Structure des Données & Pipeline R,after skip=0mm]
-    \textbf{3 régimes comparés (\texttt{football-data.co.uk}) :}
-    \begin{itemize}
-      \item \textbf{Pré-COVID} ($n=\NPre$) : août 2015 -- fév. 2020.
-      \item \textbf{Huis clos} ($n=\NClos$) : mars 2020 -- mai 2021.
-      \item \textbf{Post-COVID} ($n=\NPost$) : août 2021 -- 2025.
-    \end{itemize}
-    \vspace{2mm}
-    \begin{center}
-      \begin{tabular}{lccc}
-        \toprule
-        \textbf{Indicateur} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
-        \midrule
-        Victoire Dom. & \textbf{\HWPre\,\%} & \textbf{\HWClos\,\%} & \textbf{\HWPost\,\%} \\
-        Match Nul & \DRPre\,\% & \DRClos\,\% & \DRPost\,\% \\
-        Victoire Ext. & \AWPre\,\% & \AWClos\,\% & \AWPost\,\% \\
-        $\Delta$ Buts ($\Delta G$) & $\GDPre$ & $\GDClos$ & $\GDPost$ \\
-        $\Delta$ Jaunes ($\Delta Y$) & $\YDPre$ & $\YDClos$ & $\YDPost$ \\
-        \bottomrule
-      \end{tabular}
-    \end{center}
-    \vspace{2mm}
-    \textbf{Reproductibilité :} Pipeline modulaire R (\texttt{01\_clean} $\to$ \texttt{02\_eda} $\to$ \texttt{03\_models} $\to$ \texttt{04\_sync\_tex}) exécuté en $<10\text{ s}$.
-  \end{tcolorbox}
+  \textbf{Main cleaning steps (\texttt{tidyverse}):}
+  \begin{enumerate}
+    \item Harmonise heterogeneous date formats (\texttt{dd/mm/yy} vs \texttt{dd/mm/yyyy}).
+    \item Standardise division codes and team names across 50 season CSV files.
+    \item Classify each fixture into three regimes: \emph{Pre-COVID}, \emph{Closed Doors}, and \emph{Post-COVID}.
+    \item Filter incomplete match records ($0\,\%$ missing values in inference sample).
+  \end{enumerate}
+
+  \vspace{2mm}
+  \begin{center}
+    \begin{tabular}{lc}
+      \toprule
+      \textbf{Dataset Dimension} & \textbf{Value} \\
+      \midrule
+      Leagues $\times$ Seasons & $5 \times 10$ (50 files) \\
+      Complete inference matches ($N$) & \textbf{\TotalMatches} \\
+      \quad \emph{of which Pre-COVID} & \NPre \\
+      \quad \emph{of which Closed Doors} & \NClos \\
+      \quad \emph{of which Post-COVID} & \NPost \\
+      \bottomrule
+    \end{tabular}\\[1.5mm]
+    {\normalsize\textbf{Table 2.} Clean dataset structure.}
+  \end{center}
 \end{minipage}
 \hfill
-% -------------------- COLONNE 2 (SARCELLE : RESULTATS DESCRIPIFS) --------------------
-\begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpi]
-    \centering\textbf{CHUTE VICTOIRES LOCALES}\\[1mm]
-    {\fontsize{30}{35}\selectfont\bfseries\color{teal} $-5,3$ pts} \quad ($-11,6\,\%$ relatif)
-  \end{tcolorbox}
+% -------------------- COLONNE 2 : EXPLORATORY ANALYSIS (3 FIGURES) --------------------
+\begin{minipage}[t]{0.335\textwidth}
+  \secTitle{3. Exploratory Analysis}
 
-  \begin{tcolorbox}[cardteal,title=2.1 Hétérogénéité par Championnat]
-    \begin{center}
-      \includegraphics[width=\linewidth]{figures/01_home_win_rate_by_league.pdf}
-    \end{center}
-    \begin{tcolorbox}[note]
-      \textbf{Convergence européenne :} Les 5 grands championnats subissent simultanément un recul net de la victoire à domicile sans public, suivi d'un rebond immédiat dès la réouverture.
-    \end{tcolorbox}
-  \end{tcolorbox}
+  \begin{center}
+    \includegraphics[width=0.96\linewidth]{figures/01_home_win_rate_by_league.pdf}\\[1mm]
+    {\normalsize\textbf{Figure 1.} Home win rate by league and regime. All five championships drop behind closed doors (mean: $\HWPre\,\% \to \HWClos\,\%$) before rebounding ($\HWPost\,\%$).}
+  \end{center}
 
-  \begin{tcolorbox}[cardteal,title=2.2 Distribution de l'Avantage au Score,after skip=0mm]
-    \begin{center}
-      \includegraphics[width=\linewidth]{figures/02_goal_diff_distribution.pdf}
-    \end{center}
-    \begin{tcolorbox}[note]
-      \textbf{Contraction de la marge :} La différence de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) est divisée par deux à huis clos ($\GDPre \to \GDClos$), profitant aux victoires extérieures ($+5,0$ pts).
-    \end{tcolorbox}
-  \end{tcolorbox}
+  \vspace{2.5mm}
+  \begin{center}
+    \includegraphics[width=0.96\linewidth]{figures/02_goal_diff_distribution.pdf}\\[1mm]
+    {\normalsize\textbf{Figure 2.} Distribution of goal difference ($\Delta G = \text{FTHG} - \text{FTAG}$). The average home margin halves without fans ($\GDPre \to \GDClos$).}
+  \end{center}
+
+  \vspace{2.5mm}
+  \begin{center}
+    \includegraphics[width=0.96\linewidth]{figures/03_shots_on_target_diff.pdf}\\[1mm]
+    {\normalsize\textbf{Figure 3.} Shots on target differential ($\Delta \text{SOT} = \text{HST} - \text{AST}$, 95\% CI). Home offensive dominance contracts significantly during lockdown.}
+  \end{center}
 \end{minipage}
 \hfill
-% -------------------- COLONNE 3 (SARCELLE : MECANISMES CAUSAUX) --------------------
-\begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpi]
-    \centering\textbf{SURPLUS JAUNES VISITEURS}\\[1mm]
-    {\fontsize{30}{35}\selectfont\bfseries\color{teal} $-50\,\%$} \quad ($\YDPre \to \YDClos$)
+% -------------------- COLONNE 3 : STATISTICAL INFERENCE + CONCLUSION --------------------
+\begin{minipage}[t]{0.315\textwidth}
+  \secTitle{4. Statistical Inference}
+  Global hypothesis tests confirm a highly significant structural break across regimes ($\chi^2 = 22.83$, $p = 1.1 \times 10^{-5}$; ANOVA on $\Delta G$: $F(2, 18006) = 11.26$, $p < 10^{-5}$). For match $i$, we estimate a binomial Logit model for home victory ($Y_i = 1$):
+  \begin{equation}
+    \log\left(\frac{p_i}{1 - p_i}\right) = \beta_0 + \beta_1 \mathbb{I}_{\text{Clos},i} + \beta_2 \mathbb{I}_{\text{Post},i} + \beta_3 \Delta\text{SOT}_i + \beta_4 \Delta Y_i + \beta_5 \Delta F_i.
+  \end{equation}
+
+  \begin{center}
+    \includegraphics[width=0.94\linewidth]{figures/04_referee_bias_vs_goals.pdf}\\[1mm]
+    {\normalsize\textbf{Figure 4.} Away minus home yellow cards ($\Delta Y$) vs goal margin. Visitor card surplus drops by half without spectators ($\YDPre \to \YDClos$).}
+  \end{center}
+
+  \vspace{2mm}
+  \begin{center}
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{Predictor} & \textbf{Odds Ratio} & \textbf{95\% CI} & \textbf{$p$-value} \\
+      \midrule
+      Closed Doors (vs Pre) & \textbf{0.86} & $[0.78, 0.94]$ & $< 0.01$ \\
+      Post-COVID (vs Pre) & \textbf{0.91} & $[0.85, 0.97]$ & $< 0.01$ \\
+      $\Delta$ Shots on Target & \textbf{1.39} & $[1.37, 1.41]$ & $< 0.001$ \\
+      Yellow Card Surplus ($\Delta Y$) & \textbf{1.02} & $[1.00, 1.04]$ & $< 0.05$ \\
+      $\Delta$ Fouls ($\Delta F$) & 0.996 & $[0.99, 1.00]$ & $0.38$ \\
+      \bottomrule
+    \end{tabular}\\[1.5mm]
+    {\normalsize\textbf{Table 3.} Binomial Logit regression results ($N = \TotalMatches$).}
+  \end{center}
+
+  \secTitle{5. Conclusion}
+  \begin{enumerate}
+    \item \textbf{Substantial drop without crowds:} Home win rates fall by $5.3$ percentage points ($\HWPre\,\% \to \HWClos\,\%$), while away wins rise from $\AWPre\,\%$ to $\AWClos\,\%$.
+    \item \textbf{Dual causal channels:} Crowd absence dampens home attacking intensity ($\Delta\text{SOT}$) and halves referee yellow-card bias against visitors ($\YDPre \to \YDClos$).
+    \item \textbf{Half of home advantage is crowd-driven:} Controlling for match play, closed doors reduce home win odds by \textbf{14\%} ($\text{OR} = 0.86$).
+  \end{enumerate}
+  \textbf{Limits:} No direct team-strength Elo controls; partial attendance caps during early 2021 reopening.
+
+  \vspace{2.5mm}
+  \begin{tcolorbox}[colback=softgray,colframe=navy,boxrule=1pt,arc=1.5mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+    \textbf{Reproducibility and AI Use}\\
+    R code \& data: \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study}\\
+    AI use: partial -- 40\%.
   \end{tcolorbox}
 
-  \begin{tcolorbox}[cardteal,title=3.1 Canal Offensif : Tirs Cadrés]
-    \begin{center}
-      \includegraphics[width=\linewidth]{figures/03_shots_on_target_diff.pdf}
-    \end{center}
-    \begin{tcolorbox}[note]
-      \textbf{Intensité offensive :} L'écart moyen de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$) fléchit à huis clos, confirmant que la ferveur du stade stimule la prise de risque offensive des locaux.
-    \end{tcolorbox}
-  \end{tcolorbox}
-
-  \begin{tcolorbox}[cardteal,title=3.2 Canal Disciplinaire : Arbitrage,after skip=0mm]
-    \begin{center}
-      \includegraphics[width=\linewidth]{figures/04_referee_bias_vs_goals.pdf}
-    \end{center}
-    \begin{tcolorbox}[note]
-      \textbf{Pression sur l'arbitre :} Avec spectateurs, les visiteurs reçoivent $+\YDPre$ carton jaune de plus que les locaux. Sans public, cette asymétrie chute de moitié ($\YDClos$).
-    \end{tcolorbox}
-  \end{tcolorbox}
+  \vspace{1.5mm}
+  {\small
+  \textbf{[1]} Pollard, R. (2008). Home advantage in football: A current review of an unsolved puzzle. \emph{Open Sports Sciences Journal}, 1, 12--14.\\
+  \textbf{[2]} Bryson, A., et al. (2021). Causal effects of an absent crowd on performances and refereeing decisions during Covid-19. \emph{Economics Letters}, 198.
+  }
 \end{minipage}
-\hfill
-% -------------------- COLONNE 4 (ROUGE BRIQUE : ECONOMETRIE & CONCLUSION) --------------------
-\begin{minipage}[t]{0.242\textwidth}
-  \begin{tcolorbox}[kpi]
-    \centering\textbf{EFFET PUR HUIS CLOS (LOGIT)}\\[1mm]
-    {\fontsize{30}{35}\selectfont\bfseries\color{crimson} $\text{OR} = 0,86$} \quad ($-14\,\%$ chances)
-  \end{tcolorbox}
-
-  \begin{tcolorbox}[cardred,title=4.1 Tests & Modélisation Logit]
-    \textbf{Validation des ruptures :} $\chi^2 = 22,83$ ($p = 1,1 \times 10^{-5}$) et ANOVA $\Delta G$ : $F(2, 18006) = 11,26$ ($p < 10^{-5}$).
-    \[
-      \log\left(\frac{p_i}{1-p_i}\right) = \beta_0 + \beta_1 \mathbb{I}_{\text{Clos},i} + \beta_2 \mathbb{I}_{\text{Post},i} + \beta_3 \Delta\text{SOT}_i + \beta_4 \Delta Y_i + \beta_5 \Delta F_i
-    \]
-    \begin{center}
-      \begin{tabular}{lccc}
-        \toprule
-        \textbf{Variable} & \textbf{OR} & \textbf{IC 95\,\%} & \textbf{Signif.} \\
-        \midrule
-        Huis clos (vs Pré) & \textbf{0,86} & $[0,78\,;\,0,94]$ & $p < 0,01$ \\
-        Post-COVID (vs Pré) & \textbf{0,91} & $[0,85\,;\,0,97]$ & $p < 0,01$ \\
-        $\Delta$ Tirs Cadrés ($\Delta\text{SOT}$) & \textbf{1,39} & $[1,37\,;\,1,41]$ & $p < 0,001$ \\
-        Surplus Jaunes ($\Delta Y$) & \textbf{1,02} & $[1,00\,;\,1,04]$ & $p < 0,05$ \\
-        $\Delta$ Fautes ($\Delta F$) & 0,996 & $[0,99\,;\,1,00]$ & n.s. \\
-        \bottomrule
-      \end{tabular}
-    \end{center}
-  \end{tcolorbox}
-
-  \begin{tcolorbox}[cardred,title=4.2 Synthèse, Limites & Extensions,after skip=0mm]
-    \begin{tcolorbox}[colback=amberbg,colframe=crimson,boxrule=1.4pt,arc=2.5mm]
-      \textbf{Conclusion :} À domination offensive et disciplinaire égale, le huis clos réduit les chances de victoire locale de \textbf{14\,\%}. Le public explique environ la \textbf{moitié} de l'avantage du terrain ; l'autre moitié relève des facteurs structurels.
-    \end{tcolorbox}
-    \vspace{2mm}
-    \textbf{Limites & Perspectives :}
-    \begin{itemize}
-      \item Intégration d'un classement \textbf{Elo dynamique} pour contrôler la force intrinsèque des équipes.
-      \item Modèle multinomial (1/N/2) avec effets aléatoires par arbitre et jauges partielles.
-    \end{itemize}
-  \end{tcolorbox}
-\end{minipage}
-
-% ==================== PIED DE PAGE INSTITUTIONNEL ====================
-\vfill
-\begin{tcolorbox}[colback=slatebg,colframe=navy,boxrule=1.5pt,arc=3mm,left=8mm,right=8mm,top=2.8mm,bottom=2.8mm,before skip=3mm,after skip=0mm]
-  \fontsize{18}{22}\selectfont\color{navy}
-  \textbf{École Supérieure de la Statistique et de l'Analyse de l'Information (ESSAI)} — Université de Carthage \hfill \textbf{GitHub :} \url{https://github.com/oussamamissaoui-alt/Home-Advantage-Study} \hfill \textbf{2025--2026}
-\end{tcolorbox}
 
 \end{document}
