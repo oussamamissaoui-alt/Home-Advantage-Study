@@ -1,3 +1,4 @@
+# Cache local : ignore le telechargement si les fichiers CSV existent deja dans data/
 # ==============================================================================
 # 01_download_clean.R : Téléchargement et Nettoyage des Données Football
 # ==============================================================================
