@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
 \usepackage[margin=15mm]{geometry}
-\usepackage{booktabs}
+\usepackage{amsmath,booktabs}
 \usepackage{xcolor}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
@@ -12,18 +12,18 @@
 \definecolor{accent}{HTML}{C05621}
 
 \begin{document}
-{\Large\bfseries\color{navy} Fiche Mémo Soutenance ESSAI --- Avantage du Terrain \& Huis Clos}\\[2mm]
+{\Large\bfseries\color{navy} Aide-Mémoire Oral (ESSAI) --- L\textquotesingle Avantage du Terrain à Huis Clos}\\[2mm]
 {\color{accent}\rule{\linewidth}{1.5pt}}\\[4mm]
 
-\textbf{1. Pitch chronométré (3 min 30) :}
+\textbf{1. Ce que je raconte au jury (3 min 30, ton naturel) :}
 \begin{itemize}
-  \item \textbf{[0:00--1:00] Problématique \& Données :} Expérience naturelle du COVID-19 sur $18\,009$ matchs complets ($0\,\%$ NA, 2015--2025, 5 ligues). Objectif : isoler l\textquotesingle effet pur des spectateurs.
-  \item \textbf{[1:00--2:00] Résultats Exploratoires :} Chute de $5,3$ pts des victoires à domicile ($45,6\,\% \to 40,3\,\%$, puis rebond à $46,4\,\%$). Nuls stables ($\sim 25\,\%$). Écart de buts divisé par 2 ($+0,34 \to +0,17$).
-  \item \textbf{[2:00--3:30] Inférence \& Logit :} $\chi^2 = 22,83$ ($p = 1,1 \times 10^{-5}$), ANOVA $F = 11,26$. Surplus de cartons jaunes visiteurs divisé par 2 ($+0,38 \to +0,19$). Modèle Logit : à $\Delta\text{SOT}$ et $\Delta Y$ égaux, le huis clos réduit les chances de victoire locale de \textbf{14\,\%} ($\text{OR} = 0,86, p < 0,01$). La foule explique $\approx 50\,\%$ de l\textquotesingle avantage du terrain.
+  \item \textbf{[0:00--1:00] L\textquotesingle idée de départ :} On dit souvent que le public est le douzième homme. En 2020, le COVID a vidé les stades européens du jour au lendemain. J\textquotesingle ai rassemblé en R \textbf{18\,009 matchs} sur 10 saisons (2015--2025, 5 ligues, $0\,\%$ de données manquantes) pour voir ce qui se passe quand les tribunes sont vides.
+  \item \textbf{[1:00--2:00] Les faits marquants :} Sans supporters, les victoires à domicile chutent de \textbf{45,6\,\% à 40,3\,\%}, puis remontent à \textbf{46,4\,\%} dès le retour du public. Les matchs nuls restent autour de 25\,\% : ce sont les visiteurs qui en profitent directement ($29,6\,\% \to 34,6\,\%$). L\textquotesingle écart moyen de buts en faveur des locaux est divisé par deux ($+0,34 \to +0,17$).
+  \item \textbf{[2:00--3:30] Pourquoi et conclusion :} Les tests confirment que cette baisse est bien réelle ($\chi^2 = 22,83$, $p = 1,1 \times 10^{-5}$). On observe deux effets concrets : les locaux cadrent moins de tirs, et les arbitres donnent deux fois moins de cartons jaunes supplémentaires aux visiteurs ($+0,38 \to +0,19$). Dans notre modèle Logit, à tirs cadrés et fautes égaux, le huis clos réduit encore les chances de victoire locale de \textbf{14\,\%} ($\text{OR} = 0,86$). Le public explique donc environ \textbf{la moitié} de l\textquotesingle avantage du terrain.
 \end{itemize}
 
 \vspace{2mm}
-\textbf{2. Chiffres clés à citer sans hésiter :}\\[2mm]
+\textbf{2. Tableau de bord rapide :}\\[2mm]
 \begin{tabular}{lccc}
 \toprule
 \textbf{Indicateur} & \textbf{Pré-COVID} & \textbf{Huis clos} & \textbf{Post-COVID} \\
@@ -36,10 +36,10 @@ Logit : Huis clos ($\text{OR}$) & Réf. & \textbf{0,86} $[0,78\,;\,0,94]$ & 0,91
 \end{tabular}
 
 \vspace{4mm}
-\textbf{3. Réponses aux 3 questions probables du jury :}
+\textbf{3. Réponses simples aux questions du jury :}
 \begin{itemize}
-  \item \textbf{Pourquoi $\text{OR}_{\text{Post}} = 0,91 < 1$ alors que le taux brut remonte à $46,4\,\%$ ?} En brut, la hausse vient d\textquotesingle une domination offensive accrue ($\Delta\text{SOT}$, effet des 5 remplacements). À $\Delta\text{SOT}$ fixé (\emph{ceteris paribus}), l\textquotesingle effet résiduel pur est légèrement inférieur à l\textquotesingle avant-COVID.
-  \item \textbf{Endogénéité de $\Delta\text{SOT}$ ?} $\Delta\text{SOT}$ sert de variable médiatrice : il permet de séparer l\textquotesingle effet indirect (pression offensive) de l\textquotesingle effet direct résiduel du public ($\text{OR} = 0,86$).
-  \item \textbf{Colinéarité fautes ($\Delta F$) vs jaunes ($\Delta Y$) ?} $\Delta Y$ est significatif ($\text{OR} = 1,02, p < 0,05$) alors que $\Delta F$ ne l\textquotesingle est pas ($p = 0,38$) : c\textquotesingle est la sévérité disciplinaire de l\textquotesingle arbitre qui pèse, pas le volume brut de fautes.
+  \item \textbf{Pourquoi l\textquotesingle OR Post-COVID vaut 0,91 alors que les victoires remontent à 46,4\,\% ?} En brut, les équipes à domicile attaquent plus après 2021 (effet des 5 changements). À tirs cadrés égaux, l\textquotesingle effet pur du public reste légèrement plus faible qu\textquotesingle avant la pandémie.
+  \item \textbf{Pourquoi garder $\Delta\text{SOT}$ dans le Logit ?} Pour séparer ce qui passe par le jeu (moins de tirs cadrés sans public) de l\textquotesingle effet psychologique direct qui subsiste ($\text{OR} = 0,86$).
+  \item \textbf{Pourquoi les cartons jaunes ($\Delta Y$) comptent mais pas les fautes ($\Delta F$) ?} Le nombre de fautes sifflées ne change pas ($p = 0,38$), mais l\textquotesingle arbitre sanctionne moins sévèrement les visiteurs sans la pression du stade ($\text{OR} = 1,02, p < 0,05$).
 \end{itemize}
 \end{document}
