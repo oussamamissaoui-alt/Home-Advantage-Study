@@ -16,7 +16,6 @@
 
 \input{metrics.tex}
 
-% Palette moderne et sobre (inspirée du poster modèle ESSAI)
 \definecolor{ink}{HTML}{1A202C}
 \definecolor{navy}{HTML}{1B365D}
 \definecolor{accent}{HTML}{C05621}
@@ -29,17 +28,16 @@
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal}
 \color{ink}
 
-% Titre de section épuré : numéro + titre + filet fin sur toute la largeur
 \newcommand{\secTitle}[1]{%
-  \vspace{3mm}
-  {\fontsize{28}{33}\selectfont\bfseries\color{navy} #1}\\[1.5mm]
-  {\color{accent}\rule{\linewidth}{2.2pt}}\\[3.5mm]
+  \vspace{2mm}
+  {\fontsize{27}{32}\selectfont\bfseries\color{navy} #1}\\[1.2mm]
+  {\color{accent}\rule{\linewidth}{2.2pt}}\\[2.5mm]
 }
 
 \begin{document}
-\fontsize{22.5}{29}\selectfont
+\fontsize{21}{26.8}\selectfont
 
-% ==================== EN-TETE EPURE SANS BOITE LOURDE ====================
+% ==================== EN-TETE EPURE ====================
 \noindent
 \begin{minipage}[c]{0.82\textwidth}
   {\fontsize{42}{50}\selectfont\bfseries\color{navy} De 45,6\,\% à 40,3\,\% : L'Avantage du Terrain Résiste-t-il au Huis Clos ?}\\[2.5mm]
@@ -55,97 +53,98 @@
 
 \vspace{3mm}
 {\color{navy}\rule{\textwidth}{3pt}}
-\vspace{5mm}
+\vspace{4.5mm}
 
-% ==================== GRILLE AERE EN 3 COLONNES (SANS CADRES LOURDS) ====================
+% ==================== GRILLE EQUILIBREE EN 3 COLONNES ====================
 \noindent
-% -------------------- COLONNE 1 : INTRODUCTION + DONNEES --------------------
-\begin{minipage}[t][670mm][s]{0.308\textwidth}
-  \secTitle{1. Introduction}
-  L'avantage du terrain est l'un des faits stylisés les plus robustes de l'économie du sport : dans le football européen, les équipes recevantes remportent historiquement \textbf{\HWPre\,\%} des rencontres. Deux grands mécanismes s'opposent pour l'expliquer :
+% -------------------- COLONNE 1 : INTRODUCTION + DONNEES ENRICHIES --------------------
+\begin{minipage}[t][670mm][s]{0.312\textwidth}
+  \secTitle{1. Introduction \& Cadre Théorique}
+  L'avantage du terrain constitue l'un des faits stylisés les plus robustes de l'économie du sport : dans le football européen, les équipes recevantes remportent historiquement \textbf{\HWPre\,\%} des rencontres (contre \textbf{\AWPre\,\%} pour les visiteurs). La littérature identifie trois canaux explicatifs complémentaires :
   \begin{itemize}
-    \item \textbf{Effet public :} soutien psychologique aux locaux (\emph{social facilitation}) et pression acoustique sur les arbitres (\emph{referee bias}).
-    \item \textbf{Facteurs structurels :} fatigue du déplacement des visiteurs et repères spatiaux familiers du stade.
+    \item \textbf{Facilitation sociale :} stimulation psychologique et prise d'initiative offensive des joueurs locaux soutenus par leur public.
+    \item \textbf{Biais arbitral (\emph{referee bias}) :} pression acoustique de la foule influençant inconsciemment les sanctions disciplinaires.
+    \item \textbf{Facteurs structurels invariants :} fatigue liée au déplacement des visiteurs, habitudes tactiques et repères visuels du stade.
   \end{itemize}
 
   \vfill
   \begin{center}
-    \begin{tabular}{ll}
+    \begin{tabular}{lll}
       \toprule
-      \textbf{Période} & \textbf{Contexte des stades} \\
+      \textbf{Régime} & \textbf{Fenêtre temporelle} & \textbf{Contexte des stades} \\
       \midrule
-      2015 -- Fév. 2020 & Affluence normale à pleine capacité \\
-      Mar. 2020 -- Mai 2021 & Pandémie COVID-19 (\emph{huis clos}) \\
-      Août 2021 -- 2025 & Réouverture complète au public \\
+      Pré-COVID & Août 2015 -- Fév. 2020 & Affluence normale ($100\,\%$) \\
+      Huis clos & Mars 2020 -- Mai 2021 & Pandémie COVID-19 (stades vides) \\
+      Post-COVID & Août 2021 -- Mai 2025 & Réouverture complète au public \\
       \bottomrule
-    \end{tabular}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Tableau 1.} Chronologie de l'expérience naturelle.}
+    \end{tabular}\\[1.2mm]
+    {\small\color{muted}\textbf{Tableau 1.} Découpage de l'expérience naturelle sur 10 saisons.}
   \end{center}
 
   \vfill
-  \begin{tcolorbox}[colback=warmtint,colframe=accent,boxrule=0pt,leftrule=4pt,arc=0mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
-    \textbf{Question de recherche.} L'avantage du terrain provient-il principalement de la présence des spectateurs, ou subsiste-t-il dans des stades vides ? Dans quelle mesure les victoires à domicile, l'écart de buts et les cartons jaunes reculent-ils à huis clos ?
+  \begin{tcolorbox}[colback=warmtint,colframe=accent,boxrule=0pt,leftrule=4pt,arc=0mm,left=4.5mm,right=4.5mm,top=3.5mm,bottom=3.5mm]
+    \textbf{Problématique.} La fermeture soudaine des stades en 2020 offre une expérience naturelle quasi parfaite pour isoler l'effet pur des spectateurs : quelle part de l'avantage du terrain disparaît à huis clos, et ce recul transite-t-il par l'attaque ($\Delta\text{SOT}$) ou par l'arbitrage ($\Delta Y$) ?
   \end{tcolorbox}
 
   \vfill
-  \secTitle{2. Données et Nettoyage}
-  \textbf{Source.} Base \texttt{football-data.co.uk} couvrant 50 saisons-ligues (Premier League, Ligue 1, Bundesliga, Serie A, La Liga) sur 10 ans (2015--2025).
+  \secTitle{2. Données, Variables \& Pipeline R}
+  \textbf{Corpus empirique :} 50 fichiers saisons-ligues issus de \texttt{football-data.co.uk} couvrant le \emph{Big 5} européen (Premier League, Ligue 1, Bundesliga, Serie A, La Liga) de 2015 à 2025.
 
-  \vspace{2mm}
-  \textbf{Étapes principales (\texttt{tidyverse}) :}
+  \vspace{1.5mm}
+  \textbf{Pipeline R reproductible (\texttt{tidyverse}) :}
   \begin{enumerate}
-    \item Harmonisation des formats de dates et codes de division.
-    \item Découpage selon les 3 régimes sanitaires.
-    \item Filtrage des fiches complètes ($0\,\%$ de valeurs manquantes).
-    \item Export automatique des métriques vers LaTeX.
+    \item \textbf{Ingestion & harmonisation :} standardisation des dates ISO et des noms de clubs sur 10 ans.
+    \item \textbf{Ingénierie des variables :} création de la cible binaire $Y_i = \mathbb{I}(\text{Victoire Domicile})$ et des différentiels (Domicile $-$ Extérieur) : buts ($\Delta G$), tirs cadrés ($\Delta\text{SOT}$), cartons jaunes ($\Delta Y = \text{AY} - \text{HY}$) et fautes ($\Delta F$).
+    \item \textbf{Contrôle qualité strict :} suppression des matchs incomplets ($0\,\%$ de NA sur $N = \TotalMatches$ rencontres).
+    \item \textbf{Liaison LaTeX :} export automatisé via \texttt{metrics.tex}.
   \end{enumerate}
 
   \vfill
   \begin{center}
     \begin{tabular}{lccc}
       \toprule
-      \textbf{Indicateur} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
+      \textbf{Indicateur moyen} & \textbf{Pré} & \textbf{Huis clos} & \textbf{Post} \\
       \midrule
-      Matchs complets ($n$) & \NPre & \NClos & \NPost \\
+      Effectif complet ($n$) & \NPre & \NClos & \NPost \\
       Victoire Domicile & \textbf{\HWPre\,\%} & \textbf{\HWClos\,\%} & \textbf{\HWPost\,\%} \\
       Match Nul & \DRPre\,\% & \DRClos\,\% & \DRPost\,\% \\
       Victoire Extérieur & \AWPre\,\% & \AWClos\,\% & \AWPost\,\% \\
-      Diff. buts ($\Delta G$) & $\GDPre$ & $\GDClos$ & $\GDPost$ \\
+      Diff. de buts ($\Delta G$) & $\GDPre$ & $\GDClos$ & $\GDPost$ \\
       Surplus jaunes ($\Delta Y$) & $\YDPre$ & $\YDClos$ & $\YDPost$ \\
       \bottomrule
-    \end{tabular}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Tableau 2.} Échantillon nettoyé ($N = \TotalMatches$ matchs).}
+    \end{tabular}\\[1.2mm]
+    {\small\color{muted}\textbf{Tableau 2.} Statistiques descriptives par régime ($N = \TotalMatches$).}
   \end{center}
 \end{minipage}
 \hfill
 {\color{rulegray}\vrule width 1pt}
 \hfill
-% -------------------- COLONNE 2 : ANALYSE EXPLORATOIRE (3 GRANDES FIGURES) --------------------
-\begin{minipage}[t][670mm][s]{0.336\textwidth}
+% -------------------- COLONNE 2 : ANALYSE EXPLORATOIRE (3 FIGURES COMPLETES) --------------------
+\begin{minipage}[t][670mm][s]{0.332\textwidth}
   \secTitle{3. Analyse Exploratoire}
 
   \begin{center}
-    \includegraphics[width=0.85\linewidth]{figures/01_home_win_rate_by_league.pdf}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Figure 1.} Taux de victoire à domicile par championnat : recul unanime à huis clos ($\HWPre\,\% \to \HWClos\,\%$) puis rebond ($\HWPost\,\%$).}
+    \includegraphics[width=0.85\linewidth]{figures/01_home_win_rate_by_league.pdf}\\[1.2mm]
+    {\small\color{muted}\textbf{Figure 1.} Taux de victoire à domicile par championnat : recul unanime à huis clos ($\HWPre\,\% \to \HWClos\,\%$) puis rebond ($\HWPost\,\%$).}
   \end{center}
 
   \vfill
   \begin{center}
-    \includegraphics[width=0.85\linewidth]{figures/02_goal_diff_distribution.pdf}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Figure 2.} Distribution de l'écart de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) : la marge locale est divisée par deux sans public ($\GDPre \to \GDClos$).}
+    \includegraphics[width=0.85\linewidth]{figures/02_goal_diff_distribution.pdf}\\[1.2mm]
+    {\small\color{muted}\textbf{Figure 2.} Distribution de l'écart de buts ($\Delta G = \text{Buts}_{\text{Dom}} - \text{Buts}_{\text{Ext}}$) : la marge locale est divisée par deux sans public ($\GDPre \to \GDClos$).}
   \end{center}
 
   \vfill
   \begin{center}
-    \includegraphics[width=0.85\linewidth]{figures/03_shots_on_target_diff.pdf}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Figure 3.} Écart de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$, IC 95\,\%) : l'intensité offensive à domicile fléchit à huis clos.}
+    \includegraphics[width=0.85\linewidth]{figures/03_shots_on_target_diff.pdf}\\[1.2mm]
+    {\small\color{muted}\textbf{Figure 3.} Écart de tirs cadrés ($\Delta \text{SOT} = \text{HST} - \text{AST}$, IC 95\,\%) : l'intensité offensive à domicile fléchit à huis clos.}
   \end{center}
 \end{minipage}
 \hfill
 {\color{rulegray}\vrule width 1pt}
 \hfill
 % -------------------- COLONNE 3 : INFERENCE STATISTIQUE + CONCLUSION --------------------
-\begin{minipage}[t][670mm][s]{0.308\textwidth}
+\begin{minipage}[t][670mm][s]{0.312\textwidth}
   \secTitle{4. Inférence Statistique}
   Les tests globaux confirment une rupture nette entre régimes ($\chi^2 = 22,83$, $p = 1,1 \times 10^{-5}$ ; ANOVA sur $\Delta G$ : $F(2, 18006) = 11,26$, $p < 10^{-5}$). Pour chaque match $i$, on estime un modèle Logit sur la victoire à domicile ($Y_i = 1$) :
   \[
@@ -154,8 +153,8 @@
 
   \vfill
   \begin{center}
-    \includegraphics[width=0.96\linewidth]{figures/04_referee_bias_vs_goals.pdf}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Figure 4.} Surplus de cartons jaunes visiteurs ($\Delta Y$) vs écart de buts : l'asymétrie arbitrale chute de moitié ($\YDPre \to \YDClos$).}
+    \includegraphics[width=0.95\linewidth]{figures/04_referee_bias_vs_goals.pdf}\\[1.2mm]
+    {\small\color{muted}\textbf{Figure 4.} Surplus de cartons jaunes visiteurs ($\Delta Y$) vs écart de buts : l'asymétrie arbitrale chute de moitié ($\YDPre \to \YDClos$).}
   \end{center}
 
   \vfill
@@ -170,8 +169,8 @@
       Surplus Jaunes ($\Delta Y$) & \textbf{1,02} & $[1,00\,;\,1,04]$ & $< 0,05$ \\
       Diff. Fautes ($\Delta F$) & 0,996 & $[0,99\,;\,1,00]$ & $0,38$ \\
       \bottomrule
-    \end{tabular}\\[1.5mm]
-    {\normalsize\color{muted}\textbf{Tableau 3.} Régression Logit binomiale ($N = \TotalMatches$).}
+    \end{tabular}\\[1.2mm]
+    {\small\color{muted}\textbf{Tableau 3.} Régression Logit binomiale ($N = \TotalMatches$).}
   \end{center}
 
   \vfill
@@ -190,8 +189,8 @@
     Utilisation de l'IA : partielle -- 40\,\%.
   \end{tcolorbox}
 
-  \vspace{2mm}
-  {\normalsize\color{muted}
+  \vspace{1.5mm}
+  {\small\color{muted}
   \textbf{[1]} Pollard, R. (2008). Home advantage in football: A current review of an unsolved puzzle. \emph{Open Sports Sciences Journal}, 1, 12--14.\\
   \textbf{[2]} Bryson, A., et al. (2021). Causal effects of an absent crowd on performances and refereeing decisions during Covid-19. \emph{Economics Letters}, 198.
   }
